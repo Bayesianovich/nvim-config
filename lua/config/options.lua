@@ -24,6 +24,9 @@ local function set_custom_highlights()
   vim.api.nvim_set_hl(0, "LineNrAbove", { fg = linenr_fg })
   vim.api.nvim_set_hl(0, "LineNrBelow", { fg = linenr_fg })
   vim.api.nvim_set_hl(0, "CursorLineNr", { fg = cursor_linenr_fg, bold = true })
+
+  -- 目录树中未跟踪文件使用浅灰蓝，避免透明背景下文字过暗。
+  vim.api.nvim_set_hl(0, "SnacksPickerGitStatusUntracked", { fg = "#9aa5ce" })
 end
 
 vim.opt.guicursor =
@@ -43,4 +46,3 @@ vim.api.nvim_create_autocmd({ "VimEnter", "UIEnter" }, {
 
 set_custom_highlights()
 vim.schedule(set_custom_highlights)
-

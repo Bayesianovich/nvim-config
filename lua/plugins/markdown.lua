@@ -21,4 +21,22 @@ return {
     },
     opts = {},
   },
+
+  {
+    "obsidian-nvim/obsidian.nvim",
+    version = "*",
+    ft = "markdown",
+    opts = {
+      legacy_commands = false,
+      workspaces = {
+        {
+          name = "knowledge-os",
+          path = "/home/corr/Dropbox/Knowledge OS",
+        },
+      },
+      picker = {
+        name = "snacks.picker",
+      },
+    },
+  },
 }

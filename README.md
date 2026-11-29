@@ -2,13 +2,15 @@
 
 基于 [LazyVim](https://github.com/LazyVim/LazyVim) 的个人 Neovim 配置，重点围绕下面几类日常开发场景来组织：
 
-- AI 协作：Claude Code、Codex、Copilot / Copilot Chat / Supermaven
+- AI 协作：Claude Code、Codex、Antigravity（agy）、Copilot / Copilot Chat / Supermaven
 - 终端与 Git 工作流：Snacks Terminal、Lazygit、Diffview
 - 文件管理：Yazi 浮动窗口、当前文件定位与会话恢复
 - 调试：`nvim-dap`、`nvim-dap-ui`、`mason-nvim-dap`
 - 编辑体验：Flash、Yanky、Surround、UFO Folding
 - 文档与界面：render-markdown、Dashboard、Lualine、透明主题
 - Web 前端：HTML / CSS / SCSS、Tailwind、Emmet
+- 源码阅读：Aerial 大纲、Treesitter Context、Glance 定义与引用预览
+- Rust：rustaceanvim、rust-analyzer、Clippy、Neotest、CodeLLDB、crates.nvim
 
 这不是一套“尽量堆满插件”的配置，而是一套按功能拆文件、方便长期维护和复用的配置。
 
@@ -257,6 +259,44 @@ printenv OPENAI_API_KEY | codex login --with-api-key
 - `<F7>`：切换调试 UI
 - `<leader>db`：切换断点
 - `<leader>dB`：条件断点
+
+### 源码阅读与编辑
+
+- `<leader>cs`：打开/关闭 Aerial 代码大纲
+- `<leader>ut`：开关顶部 Treesitter 上下文
+- `<leader>cp`：Glance 定义预览
+- `<leader>cP`：Glance 引用预览；列表中 `j/k` 选择、回车跳转、`q` 关闭
+- `gd` / `gr` / `gI` / `gy`：定义、引用、实现、类型定义
+- `gai` / `gao`：调用者、被调用函数（需要语言服务支持）
+- `Ctrl-o` / `Ctrl-i`：沿跳转历史后退、前进
+- `<leader>U`：打开/关闭撤销树
+- `g=`：对齐；例如选中多行后按 `g==` 按等号对齐
+- `gA`：带预览的对齐
+
+对齐使用 `g=`，避免 `gaip` 与调用关系快捷键 `gai` 冲突。`gr` 会短暂等待后续按键，保留 Neovim 自带的 `grn`、`gri`、`gra`、`grr`、`grt` 组合。
+
+### Rust
+
+先安装 Rust 工具链，并执行 `rustup component add rust-analyzer rust-src rustfmt clippy`。
+rustaceanvim 固定在兼容 Neovim 0.11 的 v8 系列；CodeLLDB 由 Mason 管理。
+
+- Rust 文件中 `<leader>cR`：选择运行目标；C++ 中仍是单文件编译运行
+- `<leader>dr`：选择 Rust 调试目标
+- `<leader>ca`：Rust 代码操作
+- `<leader>cf`：格式化
+- `<leader>tt`：运行当前文件测试
+- `<leader>ts`：测试结果面板
+
+### Antigravity（agy）
+
+插件源码和测试随仓库保存在 [local/agy.nvim](./local/agy.nvim/README.md)，需要本机安装并登录 `agy` CLI。
+
+- `<leader>agc` / `<leader>agf`：开关终端、聚焦终端
+- `<leader>agC`：继续最近会话
+- `<leader>agb` / `<leader>agB`：填入当前文件路径、整个缓冲区内容
+- 可视模式 `<leader>ags` / `<leader>agr`：填入选中行内容、选中行引用
+
+发送操作仅填入输入框，不自动提交。
 
 ### Todo
 

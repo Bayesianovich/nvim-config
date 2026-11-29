@@ -1,5 +1,26 @@
 return {
   {
+    "stevearc/aerial.nvim",
+    branch = "nvim-0.11", -- The main branch requires Neovim 0.12.
+  },
+
+  {
+    "mbbill/undotree",
+    cmd = { "UndotreeToggle", "UndotreeShow", "UndotreeHide", "UndotreeFocus" },
+    keys = {
+      { "<leader>U", "<cmd>UndotreeToggle<cr>", desc = "Undo History (Tree)" },
+    },
+  },
+
+  {
+    "nvim-mini/mini.align",
+    event = "VeryLazy",
+    opts = {
+      mappings = { start = "g=" }, -- Keep gai/gao available for LSP call hierarchy.
+    },
+  },
+
+  {
     "kylechui/nvim-surround",
     version = "*",
     event = "VeryLazy",

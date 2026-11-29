@@ -3,6 +3,7 @@ return {
   lazy = true,
   dependencies = {
     "rcarriga/nvim-dap-ui",
+    "theHamsta/nvim-dap-virtual-text",
     "nvim-neotest/nvim-nio",
     "mason-org/mason.nvim",
     {
@@ -73,7 +74,10 @@ return {
 
       -- You can provide additional configuration to the handlers,
       -- see mason-nvim-dap README for more information
-      handlers = {},
+      handlers = {
+        -- Preserve nvim-dap-python's virtualenv detection and attach support.
+        python = function() end,
+      },
 
       -- You'll need to check that you have the required things installed
       -- online, please don't ask me how to install them :)
