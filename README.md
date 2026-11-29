@@ -177,6 +177,12 @@ claude doctor
 
 当前配置使用的是 `pittcat/codex.nvim`，它依赖 Codex CLI，并通过 `Snacks` 右侧分栏承载终端，同时支持把当前文件、选区引用和选区内容直接送进 Codex 会话。
 
+Codex 同时使用 `code-preview.nvim` 展示写入前的左右 diff，并通过 `nvim-review` profile 启用只读沙箱和人工审批。首次安装需将仓库中的 `codex/nvim-review.config.toml` 复制到 `~/.codex/nvim-review.config.toml`；目标文件已存在时请合并，避免覆盖本机设置。模板中的 hook 路径适用于 Linux 默认安装；macOS、Windows 或自定义 Neovim data 目录请按实际路径和平台脚本调整。Windows 使用插件提供的 `hook-entry.ps1`。
+
+首次启动后，在 Codex `/hooks` 中核对并信任 profile 的 PreToolUse 和 PostToolUse 两个 hook。profile 不包含账号信息或可迁移的信任记录。该设置仅影响由 Neovim 启动的新会话。
+
+操作流程：`<leader>aoc` 打开 Codex → 修改建议自动显示 `CURRENT` / `PROPOSED` diff → `<leader>aof` 返回同一个 Codex 会话 → 选择 `Yes, proceed` 接受本次补丁，或 `Esc` 拒绝。接受后写入并自动关闭预览；拒绝后用 `<leader>aoq` 关闭残留预览。关闭预览本身不代表批准或拒绝，请勿用 `:w` 接受。审批以整次补丁为单位；Shell 或其他工具写文件可能没有 diff 预览，需要审核命令本身。选择“不再询问这些文件”或切换权限模式会改变后续审批行为。
+
 你至少需要：
 
 ```bash
