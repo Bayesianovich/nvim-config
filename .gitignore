@@ -7,6 +7,7 @@ foo.*
 *.log
 data
 
-# Keep Markdown documentation local, except the repository README.
+# Keep Markdown documentation local, except READMEs and the keymap guide.
 *.md
 !README.md
+!/AI-快捷键说明.md
