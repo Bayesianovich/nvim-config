@@ -5,6 +5,10 @@ require("config.platform").setup_clipboard()
 
 vim.opt.timeoutlen = 500
 
+-- 长行随窗口宽度折行显示，续行沿用原缩进，不向文件写入换行符。
+vim.opt.wrap = true
+vim.opt.breakindent = true
+
 local function set_custom_highlights()
   local cursor_bg = "#00ffff"
   local normal = vim.api.nvim_get_hl(0, { name = "Normal", link = false })

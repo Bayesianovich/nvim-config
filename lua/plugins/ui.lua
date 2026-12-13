@@ -43,12 +43,13 @@ return {
     },
   },
 
-  -- 3. 终端版 Neovim 的平滑光标动画，接近 Neovide 的观感
+  -- 3. 默认使用原生光标，需要拖尾和粒子时执行 :SmearCursorToggle
   {
     "sphamba/smear-cursor.nvim",
     enabled = not vim.g.neovide,
-    event = "VeryLazy",
+    cmd = "SmearCursorToggle",
     opts = {
+      enabled = false, -- 首次执行命令时由插件从关闭切到开启
       cursor_color = "#00ffff",
       stiffness = 0.55,
       trailing_stiffness = 0.18,
