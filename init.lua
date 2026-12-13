@@ -36,3 +36,6 @@ prefer_cargo_over_mason()
 
 -- bootstrap lazy.nvim, LazyVim and your plugins
 require("config.lazy")
+
+-- Listen on a fixed socket so WezTerm can open file:// links in this nvim instance
+pcall(vim.fn.serverstart, "/tmp/nvim.sock")

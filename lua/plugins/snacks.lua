@@ -1,6 +1,47 @@
+local function is_fallback_image_terminal()
+  if not (Snacks and Snacks.image) then
+    return false
+  end
+  local ok_env, env = pcall(Snacks.image.terminal.env)
+  return ok_env and env and env.supported and not env.placeholders
+end
+
+local function has_visible_image_window()
+  for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+    local buf = vim.api.nvim_win_get_buf(win)
+    if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "image" then
+      return true
+    end
+  end
+  return false
+end
+
+local function clear_terminal_images()
+  if not (Snacks and Snacks.image) then
+    return
+  end
+  pcall(Snacks.image.doc.hover_close)
+  pcall(Snacks.image.placement.clean)
+  pcall(Snacks.image.image.clear)
+  pcall(Snacks.image.terminal.request, { a = "d", d = "A" })
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "image" then
+      vim.b[buf].snacks_image_needs_reattach = true
+    end
+  end
+  vim.cmd("redraw!")
+end
+
 return {
   {
     "folke/snacks.nvim",
+    keys = {
+      {
+        "<leader>uX",
+        clear_terminal_images,
+        desc = "Clear terminal images",
+      },
+    },
     opts = function(_, opts)
       opts.image = vim.tbl_deep_extend("force", opts.image or {}, {
         enabled = true,
@@ -109,6 +150,58 @@ return {
           end
 
           actions._bayes_safe_jump_patch = true
+        end,
+      })
+
+      local image_cleanup_group = vim.api.nvim_create_augroup("user_snacks_image_cleanup", { clear = true })
+
+      local function schedule_image_cleanup(buf)
+        if buf and vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "image" then
+          vim.b[buf].snacks_image_needs_reattach = true
+        end
+        vim.schedule(function()
+          if is_fallback_image_terminal() and not has_visible_image_window() then
+            clear_terminal_images()
+          end
+        end)
+      end
+
+      vim.api.nvim_create_autocmd({ "BufHidden", "BufWinLeave", "BufDelete", "BufWipeout" }, {
+        group = image_cleanup_group,
+        callback = function(ev)
+          if vim.api.nvim_buf_is_valid(ev.buf) and vim.bo[ev.buf].filetype == "image" then
+            schedule_image_cleanup(ev.buf)
+          end
+        end,
+      })
+
+      vim.api.nvim_create_autocmd("WinClosed", {
+        group = image_cleanup_group,
+        callback = function(ev)
+          local win = tonumber(ev.match)
+          local buf = (win and vim.api.nvim_win_is_valid(win)) and vim.api.nvim_win_get_buf(win) or ev.buf
+          if buf and vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].filetype == "image" then
+            schedule_image_cleanup(buf)
+          end
+        end,
+      })
+
+      vim.api.nvim_create_autocmd("BufWinEnter", {
+        group = image_cleanup_group,
+        callback = function(ev)
+          if
+            vim.api.nvim_buf_is_valid(ev.buf)
+            and vim.bo[ev.buf].filetype == "image"
+            and vim.b[ev.buf].snacks_image_needs_reattach
+            and is_fallback_image_terminal()
+          then
+            vim.b[ev.buf].snacks_image_needs_reattach = false
+            vim.schedule(function()
+              if vim.api.nvim_buf_is_valid(ev.buf) and vim.fn.bufwinnr(ev.buf) ~= -1 then
+                pcall(Snacks.image.buf.attach, ev.buf)
+              end
+            end)
+          end
         end,
       })
     end,
