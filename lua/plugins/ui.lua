@@ -4,7 +4,7 @@ return {
     "xiyaowong/transparent.nvim",
     event = "UIEnter",
     opts = {
-      exclude_groups = { "Comment" }, -- 保留注释衬底，切换亮色壁纸时仍然可读
+      exclude_groups = { "Comment", "CursorLine" }, -- 保留注释和当前行的衬底
       extra_groups = {
         "NormalFloat", -- 浮动窗口
         "NvimTreeNormal", -- 文件树
