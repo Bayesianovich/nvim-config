@@ -4,6 +4,7 @@ return {
     "xiyaowong/transparent.nvim",
     event = "UIEnter",
     opts = {
+      exclude_groups = { "Comment" }, -- 保留注释衬底，切换亮色壁纸时仍然可读
       extra_groups = {
         "NormalFloat", -- 浮动窗口
         "NvimTreeNormal", -- 文件树
@@ -19,6 +20,10 @@ return {
   },
 
   -- 2. 主题透明配置
+  {
+    "LazyVim/LazyVim",
+    opts = { colorscheme = "jade" },
+  },
   {
     "folke/tokyonight.nvim",
     lazy = false,
